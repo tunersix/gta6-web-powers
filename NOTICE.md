@@ -1,6 +1,6 @@
 # Third-party notices
 
-Web Powers for GTA 6 is licensed under GPL-3.0-only (see `LICENSE`). It contains or builds on the work below.
+Web Powers (a power add-on pack for WebShooters) is licensed under GPL-3.0-only (see `LICENSE`). It contains or builds on the work below.
 
 ## WebShooters (GPL-3.0)
 

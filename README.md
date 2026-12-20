@@ -1,9 +1,12 @@
-# Web Powers for GTA 6
+# Web Powers: a power add-on pack for WebShooters (GTA 6)
 
-Spider-Man-style web powers for GTA VI on PC: a powers wheel with **Web Shot**, **Web Pull**, **Grab & Throw** and **Web Link**.
-It is a [VISE](https://github.com/letilav0/VISE) Luau script and an add-on for
-[WebShooters](https://github.com/dreddsy/GTA-6-Webshooters) by **dreddsy**. You need WebShooters installed. The powers work
-only while the web shooters are on.
+**A power pack for [WebShooters](https://github.com/dreddsy/GTA-6-Webshooters) by dreddsy.** WebShooters gives you the
+Spider-Man-style web swinging; Web Powers adds a powers wheel on top of it with **Web Shot**, **Web Pull**,
+**Grab & Throw** and **Web Link**.
+
+**Not standalone:** install WebShooters first (it is not included here), then add this pack. The powers only work while
+the web shooters are on. Web Powers is a [VISE](https://github.com/letilav0/VISE) Luau script, plus a small hook patch for
+WebShooters' `web_swing.luau` (see [WebShooters hooks](#webshooters-hooks-required)).
 
 > **Unofficial fan mod.** Not affiliated with, endorsed by or sponsored by Marvel, Sony, Insomniac Games, Rockstar Games or
 > Take-Two Interactive. "Spider-Man" is a trademark of Marvel and is used here only to describe the style of the mod. This
