@@ -13,7 +13,7 @@ Adapted in `scripts/web_powers.luau`:
 - the way webs are drawn: stretched strand models of 2.5 to 40 m, two of one length placed from each end (`strandObj`), using
   the same model names that WebShooters' installer turns into web strands.
 
-`webshooters-hooks/web_swing-hooks.patch` is a modification of WebShooters' `web_swing.luau` (version 1.0.5). It adds three
+`webshooters-hooks/web_swing-hooks.patch` is a modification of WebShooters' `web_swing.luau` (version 1.0.5). It adds four
 hooks, each marked "Web Powers hook", and is under the same GPL-3.0.
 
 At runtime the script plays WebShooters' installed `webswing/*.wav` sounds and shows its strand models and splash particles.

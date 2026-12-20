@@ -31,11 +31,14 @@ unloaded.
 
 ## Controls
 
-You only get these while the web shooters are on, you are on foot and you are alive.
+You only get the powers while the web shooters are on, you are on foot and you are alive.
+
+The **WEB POWERS row** (`web_powers_menu.luau`) appears above CINEMATIC while the game's camera menu is up (tap D-pad down).
+It shows **WEB POWERS ON** while the web shooters are on, and is hidden while vise-skate's board is out.
 
 | Action | Controller | Keyboard / mouse |
 |---|---|---|
-| Put the web shooters on / off (WebShooters' own key) | LB + D-pad right | F8 (WebShooters 1.0.5 default) |
+| Put the web shooters on / off | tap **D-pad down** (the game's camera menu), then **circle / B** on the WEB POWERS row; or WebShooters' own LB + D-pad right | F8 (WebShooters 1.0.5 default) |
 | Powers wheel | hold **D-pad left** (without LB), pick with either stick, release to choose | **B** cycles through the powers |
 | Aim a power | hold **L2 / LT** | hold **right mouse** |
 | Use the power | **R2 / RT** while aiming | **left mouse** while aiming |
@@ -53,7 +56,7 @@ The controller buttons go through VISE's pad input (`vise.input.pad_*`). If VISE
 the keyboard and mouse controls work.
 
 **Key clashes:** Web Powers uses B, Q and the mouse buttons on the keyboard and mouse, and D-pad left, L2, R2 and R1 on a
-controller. It does not use any F-keys, Insert, Delete, Home, End, Page Up / Page Down, the numpad or Pause, so it stays clear
+controller, plus circle / B while the game's camera menu is up. It does not use any F-keys, Insert, Delete, Home, End, Page Up / Page Down, the numpad or Pause, so it stays clear
 of the usual keys of Kerosene, VODKA, SixM, ViceHook, Hot Reload, first-person and skate mods. If another mod or the game also
 uses B or D-pad left on foot, both of them will react. The wheel leaves LB + D-pad left free for other mods, such as vise-skate.
 
@@ -64,18 +67,19 @@ uses B or D-pad left on foot, both of them will react. The wheel leaves LB + D-p
 - **[VISE](https://github.com/letilav0/VISE) 0.9.1** (the version in the VODKA bundle that was tested). WebShooters 1.0.5 ships
   VISE 0.5.2. The APIs used are listed in its SDK, but that version has not been tested with this mod.
 - **[WebShooters](https://github.com/dreddsy/GTA-6-Webshooters) 1.0.5** by dreddsy, installed with its installer (the script, the
-  `webswing` sounds and the web strand models), **plus the three hooks below**.
+  `webswing` sounds and the web strand models), **plus the four hooks below**.
 
 ## Install
 
 1. Install WebShooters and check that swinging works.
 2. Open your runner's `scripts` folder. It is the one that holds `web_swing.luau`.
-3. Copy in the contents of `gta6-web-powers-1.0.0.zip` so that you have:
+3. Copy in the contents of `gta6-web-powers-1.1.0.zip` so that you have:
    ```
    scripts/
      web_swing.luau          (WebShooters, with the hooks below)
      webswing/               (WebShooters' sounds)
-     web_powers.luau         (this mod)
+     web_powers.luau         (this mod: the powers)
+     web_powers_menu.luau    (this mod: the WEB POWERS row in the camera menu)
      web_powers/             (font, licences, this README, the hooks patch)
    ```
    A mod manager that installs zips into the `scripts` folder can take the zip as it is.
@@ -86,7 +90,7 @@ uses B or D-pad left on foot, both of them will react. The wheel leaves LB + D-p
 ### WebShooters hooks (required)
 
 Web Powers needs `web_swing.luau` to tell it when the web shooters go on or off, and to hold off swinging while a power is being
-aimed. That takes three small additions. They are in
+aimed, and to answer the WEB POWERS row's on / off. That takes four small additions. They are in
 [`webshooters-hooks/web_swing-hooks.patch`](webshooters-hooks/web_swing-hooks.patch), made against WebShooters 1.0.5 (the patch
 is also in `web_powers/` in the zip). With Git installed, run this in the `scripts` folder:
 
@@ -113,13 +117,17 @@ You can also add them by hand. In `web_swing.luau`:
    ```lua
    pcall(vise.events.on, "webpowers.hello", function() pcall(vise.events.emit, "webswing.state", W.on) end) -- Web Powers hook: answer on (re)load
    ```
+4. Put this line directly **after** the one from step 3:
+   ```lua
+   pcall(vise.events.on, "webpowers.toggle", function() toggle() end) -- Web Powers hook: the D-pad down menu row's circle puts them on / off
+   ```
 
 The hooks do nothing when Web Powers is not installed. Running WebShooters' installer again replaces `web_swing.luau`, so you
 then have to add the hooks again.
 
 ## Uninstall
 
-1. Delete `web_powers.luau` and the `web_powers` folder from `scripts`.
+1. Delete `web_powers.luau`, `web_powers_menu.luau` and the `web_powers` folder from `scripts`.
 2. Optional: delete `scripts/.data/web_powers.json`. It only holds the power you picked last.
 3. Optional: remove the hooks from `web_swing.luau`, or reinstall WebShooters. Left in place, they do nothing.
 

@@ -1,4 +1,4 @@
--- Web Powers for GTA 6 (v1.0.0): Spider-Man-style web powers, an add-on for the WebShooters mod by dreddsy (web_swing.luau).
+-- Web Powers for GTA 6 (v1.1.0): Spider-Man-style web powers, an add-on for the WebShooters mod by dreddsy (web_swing.luau).
 -- Unofficial fan mod. Not affiliated with or endorsed by Marvel, Sony, Insomniac, Rockstar Games or Take-Two Interactive.
 -- SPDX-License-Identifier: GPL-3.0-only  (full text: LICENSE, or web_powers/LICENSE.txt in the release zip; notices: NOTICE.md)
 -- Written with Claude (Anthropic). Maintainer: tunersix.
@@ -10,7 +10,7 @@
 --     WEB PULL      the web sticks to a person, car or prop and reels it in for as long as R2 is held
 --     GRAB & THROW  it floats in front of you and follows your aim; R2 again throws it where you look
 --     WEB LINK      first shot tethers one thing to you (it is dragged along if it gets farther than the web is long); the second shot (a thing or a wall / the ground) ties them with slack web; hold R1 (Q) to reel them in, they stick when they touch; cover is off while the web shooters are on
--- Needs three small hooks in WebShooters' web_swing.luau (web_swing-hooks.patch, explained in the README).
+-- Needs four small hooks in WebShooters' web_swing.luau (web_swing-hooks.patch, explained in the README).
 -- Credits:
 --   * WebShooters (github.com/dreddsy/GTA-6-Webshooters, GPL-3.0): the helper code (safe native calls, vector maths, camera,
 --     ray test, rotation and screen projection), the idea of drawing webs with stretched strand models (two of a length, one
@@ -533,7 +533,7 @@ vise.on_tick(function()
     local t = now()
     local dt = math.clamp(t - (G.last or t), 1 / 240, 0.1); G.last = t
     if not G.heard and not G.told and t - LOADED > 30 and vise.input.just_pressed("B") then -- a one-time hint in vise.log
-        G.told = true; log("B pressed, but the web shooters have not said they are on: put them on first; if they are on, add the Web Powers hooks to web_swing.luau (see the README)")
+        G.told = true; log("B pressed, but the web shooters have not said they are on: put them on first (D-pad down, then circle, or WebShooters' own key); if they are on, add the Web Powers hooks to web_swing.luau (see the README)")
     end
     P.ped = call("PLAYER::PLAYER_PED_ID", "->h"); if not P.ped then return end
     P.pos = posOf(P.ped); if not P.pos then return end

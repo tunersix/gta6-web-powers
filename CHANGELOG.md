@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 - 2026-12-20
+
+- New: the WEB POWERS row (`web_powers_menu.luau`). Tap D-pad down for the game's camera menu, then press circle / B to put
+  the web shooters on or off. It shows WEB POWERS ON while they are on and hides while vise-skate's board is out.
+- WebShooters hooks: a fourth hook (`webpowers.toggle`) for the row. Re-apply `web_swing-hooks.patch` to a stock
+  `web_swing.luau`, or add step 4 from the README by hand.
+- The vise.log hint for B now mentions the new way to put the web shooters on.
+
 ## 1.0.0 - 2026-12-20
 
 First public release.
