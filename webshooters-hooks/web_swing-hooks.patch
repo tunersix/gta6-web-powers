@@ -1,0 +1,23 @@
+--- a/web_swing.luau
++++ b/web_swing.luau
+@@ -865,7 +865,10 @@
+     return false
+ end
+ local fireSeen = false
++local powersAim = false -- Web Powers hook: web_powers.luau is aiming a power (or its wheel is open), so no new swing
++pcall(vise.events.on, "webpowers.aim", function(on) powersAim = on == true end)
+ local function firing()
++    if powersAim and W.mode ~= "swing" then return false end
+     local m, r = vise.input.is_key_down(0x01), heldAny(RT)
+     if (m or r) and not fireSeen then fireSeen = true; log("fire button seen: mouse " .. tostring(m) .. ", trigger " .. tostring(r)) end
+     return m or r
+@@ -880,7 +883,9 @@
+         sound(S.equip); log("web shooters on (carrier " .. car.phase .. ")")
+         if dictsReady() and not W.held then A.id = nil; play("equip", 0.2, false); W.equipping = true end
+     end
++    pcall(vise.events.emit, "webswing.state", W.on) -- Web Powers hook: tell web_powers.luau the web shooters are on / off
+ end
++pcall(vise.events.on, "webpowers.hello", function() pcall(vise.events.emit, "webswing.state", W.on) end) -- Web Powers hook: answer on (re)load
+ 
+ -- ---- web line for the HUD ----
+ local HAND = { [0] = J("SKEL_R_Hand"), [1] = J("SKEL_L_Hand") }

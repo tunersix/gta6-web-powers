@@ -1,0 +1,14 @@
+# VISE saves (the power you picked last)
+.data/
+scripts/.data/
+# logs and local test files
+*.log
+*.bak
+*.orig
+*.rej
+# release builds go to GitHub Releases, not into the repo
+*.zip
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
